@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="zh-CN" data-platform="ios">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iOS Native 面试准备</title>
+  <style>
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+:root {
+color-scheme: light;
+--ink: #202526;
+--muted: #515b5c;
+--paper: #ffffff;
+--surface: #f5f7f7;
+--rule: #d9e0df;
+--accent: #15624d;
+--tint: #e9f4ed;
+--sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+--mono: "IBM Plex Mono", "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", ui-monospace, monospace;
+}
+:root[data-platform="ios"] { --accent: #24579b; --tint: #edf3fb; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.8 var(--sans); }
+a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: .13em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+[id] { scroll-margin-top: 1.5rem; }
+.skip {
+position: absolute; z-index: 2; top: .5rem; left: 1rem; padding: .35rem .75rem;
+background: var(--paper); transform: translateY(-150%);
+}
+.skip:focus { transform: none; }
+.frame { width: min(100% - 5rem, 75rem); margin-inline: auto; }
+.topbar { border-bottom: 1px solid var(--rule); }
+.topbar .frame { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
+.topbar strong { font-size: .9rem; }
+.switch { display: flex; align-self: stretch; gap: 1.15rem; }
+.switch a {
+display: flex; align-items: center; padding-inline: .2rem; border-block: 2px solid transparent;
+color: var(--muted); text-decoration: none; font-size: .875rem; font-weight: 600;
+}
+.switch a:hover, .switch a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+.layout {
+display: grid; grid-template-columns: 14rem minmax(0, 1fr);
+grid-template-areas: "side intro" "side main"; column-gap: 3rem; align-items: start;
+padding-block: 2.6rem 4rem;
+}
+.intro { grid-area: intro; padding-block: .2rem 1.85rem; border-bottom: 1px solid var(--rule); }
+h1, h2, h3, h4 { line-height: 1.35; }
+h1 { margin: 0 0 .75rem; font-size: 2.4rem; font-weight: 720; overflow-wrap: anywhere; }
+.intro p { max-width: 48rem; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.sidebar { grid-area: side; position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow: auto; }
+.sidebar nav { border-left: 2px solid var(--rule); padding-left: .9rem; }
+.sidebar summary { cursor: pointer; color: var(--ink); font-size: .9rem; font-weight: 700; }
+.sidebar :is(ol, ul) { margin: .55rem 0 0; padding: 0 0 0 1.45rem; }
+.sidebar li { color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.sidebar li + li { margin-top: .15rem; }
+.sidebar li::marker { color: var(--accent); font-family: var(--mono); font-size: .76rem; }
+.sidebar li a { display: block; padding: .35rem .4rem; color: inherit; text-decoration: none; border-radius: 4px; }
+.sidebar li a:hover, .sidebar li a:focus-visible { color: var(--accent); background: var(--tint); }
+.layout.no-sidebar { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "main"; max-width: 58rem; }
+.article { grid-area: main; min-width: 0; }
+.article > section + section { margin-top: 3.1rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+.article > section:first-child { margin-top: 1.5rem; }
+.article > section:target > h2 { color: var(--accent); }
+h2 { margin: 0 0 1.2rem; font-size: 1.6rem; }
+h3 { margin: 1.6rem 0 .65rem; font-size: 1.13rem; }
+h4 { margin: 1.1rem 0 .5rem; font-size: 1rem; }
+p { margin: .8rem 0; }
+main :where(p, li, th, td) { overflow-wrap: anywhere; }
+main :where(ul, ol) { padding-inline-start: 1.55rem; }
+main li + li { margin-top: .45rem; }
+blockquote { margin: 1rem 0; padding: .7rem 1rem; border-inline-start: 3px solid var(--accent); background: var(--tint); }
+blockquote p { margin: .15rem 0; }
+code { font-family: var(--mono); }
+:not(pre) > code { padding: .08em .23em; background: var(--surface); border-radius: 4px; font-size: .9em; }
+pre, div.sourceCode { margin: 1rem 0; border: 1px solid var(--rule); background: var(--surface); border-radius: 6px; }
+pre { max-width: 100%; padding: .85rem 1rem; overflow: auto; font: .84rem/1.62 var(--mono); tab-size: 4; }
+pre code { font: inherit; }
+div.sourceCode pre { margin: 0; border: 0; }
+.article img { display: block; max-width: 100%; height: auto; }
+.table-scroll { margin: 1rem 0; max-width: 100%; overflow: auto; border-block: 1px solid var(--rule); }
+table { width: 100%; min-width: 31rem; border-collapse: collapse; font-size: .92rem; line-height: 1.64; }
+thead { background: var(--surface); }
+th, td { padding: .66rem .8rem; text-align: left; vertical-align: top; }
+th { color: var(--ink); }
+tbody tr { border-top: 1px solid var(--rule); }
+th:first-child, td:first-child { min-width: 8.5rem; }
+td p, th p { margin: 0; }
+.page-end { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .9rem; }
+@media (max-width: 57rem) {
+.frame { width: calc(100% - 3rem); }
+.layout { grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.6rem; }
+}
+@media (max-width: 44rem) {
+.frame { width: calc(100% - 2rem); }
+.layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "side" "main"; gap: 0; padding-top: 1.55rem; }
+.intro { padding-block: 0 1.1rem; }
+.sidebar { position: static; max-height: none; overflow: visible; margin-top: 1rem; }
+.sidebar nav { border-left-color: var(--accent); }
+.sidebar :is(ol, ul) { columns: 2 12rem; }
+[data-platform="rn"] .sidebar ul { columns: auto; max-height: 12rem; overflow: auto; }
+.sidebar li { break-inside: avoid; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.32rem; }
+.intro p { font-size: 1rem; }
+}
+@media print {
+.topbar, .sidebar, .page-end, .skip { display: none; }
+.frame { width: 100%; }
+.layout { display: block; padding: 0; }
+.table-scroll, pre { overflow: visible; }
+table { min-width: 0; }
+pre { white-space: pre-wrap; }
+h2, h3, h4 { break-after: avoid; }
+tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#reader-content">跳到正文</a>
+  <header class="topbar" id="reader-top">
+        <div class="frame">
+      <strong>移动端面试笔记</strong>
+      <nav class="switch" aria-label="平台">
+        <a href="RN.html">RN</a>
+        <a href="Android.html">Android</a>
+        <a href="iOS.html" aria-current="page">iOS</a>
+      </nav>
+    </div>
+      </header>
+  <div class="layout frame">
+    <header class="intro">
+      <h1 id="ios-native-面试准备">iOS Native 面试准备</h1>
+      <p>主线题是“用户点开列表详情后，事件如何分发，异步结果由谁保存，UIKit
+      或 SwiftUI
+      又如何让新内容显示在屏幕上”。沿这条链路复习应用生命周期、Swift 与
+      Objective-C、并发、图形栈、数据层和工程实践。每章包含参考回答和可继续深入的追问。</p>
+    </header>
+        <aside class="sidebar">
+      <nav aria-label="篇章目录">
+        <details open>
+          <summary>目录</summary>
+          <ol type="1">
+          <li><a href="#ios-1">系统分层、应用启动与 Scene</a></li>
+          <li><a href="#ios-2">Swift、Objective-C Runtime 与
+          ARC</a></li>
+          <li><a href="#ios-3">RunLoop、GCD 与 Swift
+          Concurrency</a></li>
+          <li><a href="#ios-4">UIKit 事件、布局与屏幕显示</a></li>
+          <li><a href="#ios-5">SwiftUI 身份、依赖与状态</a></li>
+          <li><a href="#ios-6">业务架构、网络与持久化</a></li>
+          <li><a href="#ios-7">性能、稳定性与工程化</a></li>
+          <li><a href="#ios-8">综合设计与面试题库</a></li>
+          </ol>
+        </details>
+      </nav>
+    </aside>
+        <main class="article" id="reader-content" tabindex="-1">
+      <section id="ios-1" class="level2">
+      <h2>第一章 系统分层、应用启动与 Scene</h2>
+      <blockquote>
+      <p>面试官：点按桌面图标后，哪些工作发生在 <code>main</code>
+      之前？AppDelegate 与 SceneDelegate
+      分别管什么？第一个画面和首屏可用怎么区分？</p>
+      </blockquote>
+      <div class="table-scroll" aria-label="表格" role="region" tabindex="0">
+      <table>
+      <thead>
+      <tr>
+      <th>层</th>
+      <th>典型能力</th>
+      <th>责任</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>应用代码</td>
+      <td>Swift、Objective-C、业务模块</td>
+      <td>业务、导航、状态与数据</td>
+      </tr>
+      <tr>
+      <td>UI 框架</td>
+      <td>UIKit、SwiftUI</td>
+      <td>界面、布局、事件、无障碍与场景管理</td>
+      </tr>
+      <tr>
+      <td>系统框架</td>
+      <td>Foundation、Core Foundation、Core Animation、Metal</td>
+      <td>基础类型、事件循环、图层提交与图形能力</td>
+      </tr>
+      <tr>
+      <td>运行时与操作系统</td>
+      <td>dyld、Swift/ObjC Runtime、Darwin/XNU</td>
+      <td>装载链接、运行时元数据、线程、进程和虚拟内存</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <pre class="text"><code>桌面发起应用启动 → 系统建立应用进程
+  → dyld 映射 Mach-O 和依赖、执行必要的 fixups 与初始化工作
+  → main / 由 @main 生成的入口 → UIKit 或 SwiftUI 建立应用环境
+  → App 级启动回调 → 建立或连接 Scene → 窗口与根界面
+  → UI 布局与图层事务提交 → 首个应用界面显示 → 页面业务状态可用</code></pre>
+      <p><code>pre-main</code>
+      的典型成本包括动态库依赖、装载与修正引用、Objective-C
+      <code>+load</code> 和相关静态初始化器。现代 dyld
+      的共享缓存、预计算与延迟机制会影响不同系统版本的实际成本，需要用真机
+      App Launch 轨迹验证。首屏前 AppDelegate、Scene
+      创建、根控制器和同步数据加载同样可能很慢。系统 Launch Screen
+      用来衔接启动，首个应用帧和首屏真正可交互还应拆开衡量。</p>
+      <section id="生命周期和恢复" class="level3">
+      <h3>生命周期和恢复</h3>
+      <div class="table-scroll" aria-label="表格" role="region" tabindex="0">
+      <table>
+      <thead>
+      <tr>
+      <th>层次</th>
+      <th>常见入口</th>
+      <th>状态的 owner</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>进程与应用</td>
+      <td><code>UIApplicationDelegate</code> 的启动和进程级事件</td>
+      <td>共享配置、账号会话、进程级服务</td>
+      </tr>
+      <tr>
+      <td>UI Scene</td>
+      <td>Scene-enabled UIKit 的
+      <code>scene(_:willConnectTo:options:)</code>、活跃和后台回调；SwiftUI
+      的 <code>Scene</code> 与 <code>scenePhase</code></td>
+      <td>当前窗口、导航栈、每个窗口独立的选中项和草稿上下文</td>
+      </tr>
+      <tr>
+      <td>ViewController</td>
+      <td><code>loadView</code>、<code>viewDidLoad</code>、<code>viewWillAppear</code>、<code>viewDidAppear</code>
+      等</td>
+      <td>控制器视图、绑定、转场期间工作</td>
+      </tr>
+      <tr>
+      <td>数据层</td>
+      <td>数据库、文件、Keychain</td>
+      <td>重启后仍需存在的数据与凭据</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <p>一个进程可以维护多个
+      <code>UISceneSession</code>，某个窗口退出前台时，另一窗口可能仍活跃。UIKit
+      的首次视图加载和每次出现是两套回调。出现、消失或布局回调可能反复执行，交互式转场也可能取消；用转场协调器及最终状态决定不可逆操作。冷启动和运行中的
+      URL、Universal Link 都应进入统一路由，并保留触发目标 Scene
+      和登录恢复所需的轻量信息。系统可直接挂起或结束应用，关键写入在状态变化时持久化。</p>
+      </section>
+      <section id="参考回答与追问" class="level3">
+      <h3>参考回答与追问</h3>
+      <blockquote>
+      <p>我先分进程是否创建、Scene 是否新建、内容是否可用。冷启动经过
+      dyld 装载和初始化，再由应用入口到
+      AppDelegate、Scene、根界面。AppDelegate 管进程级服务，Scene
+      管独立窗口与导航。优化时我用 App Launch trace 看
+      <code>pre-main</code> 与首帧，再用 signpost 量首个可用内容。</p>
+      </blockquote>
+      <p><strong>Q01｜把初始化从 <code>+load</code> 挪到
+      <code>didFinishLaunching</code> 为什么仍可能没有改善？</strong>
+      两处都可能阻塞首帧。先明确是谁消费初始化结果，再将非首屏工作改成按需或首帧后执行，检查
+      CPU、I/O 与锁是否仍与首屏竞争。</p>
+      <p><strong>Q02｜为什么 <code>viewDidLoad</code>
+      不适合处理每次返回页面的刷新？</strong> 它对某个已载入的 View
+      生命周期只在载入后触发。返回时通常走 appearance
+      生命周期。刷新是否发生应由缓存新鲜度、页面真正可见和在途请求共同决定。</p>
+      <p><strong>Q03｜如何恢复多窗口页面？</strong> 按 Scene session
+      保留导航
+      ID、筛选和滚动锚点，场景重连时重新加载数据。如果两个场景可编辑同一草稿，持久层还需要版本或冲突合并规则。应用进程级单例无需承担每个窗口的选中状态。</p>
+      </section>
+      </section>
+      <section id="ios-2" class="level2">
+      <h2>第二章 Swift、Objective-C Runtime 与 ARC</h2>
+      <section id="swift-基础与派发" class="level3">
+      <h3>Swift 基础与派发</h3>
+      <div class="table-scroll" aria-label="表格" role="region" tabindex="0">
+      <table>
+      <thead>
+      <tr>
+      <th>知识点</th>
+      <th>面试要点</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>值语义与引用语义</td>
+      <td><code>struct</code>、<code>enum</code>
+      可按值传递，<code>class</code>
+      有对象身份。值成员含引用时，多个值可以共享该对象。通过值语义 API
+      封装引用型存储时，需要保护可观察行为</td>
+      </tr>
+      <tr>
+      <td>Copy-on-Write</td>
+      <td>Array
+      等类型可以先共享存储，修改时在需要保持值语义时复制。切片可能让较大的底层存储继续存活。实际成本用
+      Allocations 和数据规模验证</td>
+      </tr>
+      <tr>
+      <td>Optional</td>
+      <td><code>Optional&lt;T&gt;</code> 表达存在或缺失，常见操作有
+      <code>if let</code>、<code>guard let</code>、<code>map</code> 和
+      <code>flatMap</code>。使用强解包时由业务或类型保证不变量</td>
+      </tr>
+      <tr>
+      <td>泛型、<code>some</code>、<code>any</code></td>
+      <td>泛型保留类型关系并可能被特化。<code>some P</code>
+      将具体类型隐藏于 API
+      后但仍维持单一底层类型身份，<code>any P</code>
+      是可以承载不同符合类型的存在类型，能力受协议和上下文约束</td>
+      </tr>
+      <tr>
+      <td>派发</td>
+      <td>Swift 可用静态派发、类方法表、协议 witness table 和 ObjC
+      消息派发。编译器可做去虚拟化，语言语义取决于声明与调用点。协议要求和
+      extension 才声明的方法要单独判断</td>
+      </tr>
+      <tr>
+      <td><code>Codable</code> 与错误</td>
+      <td>并非所有 JSON 字段都适合
+      Optional。区分缺失、空值和类型错误。网络 DTO
+      到域模型做校验，安排向前兼容、错误分类和日志脱敏</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <div class="sourceCode" id="cb2"><pre class="sourceCode swift"><code class="sourceCode swift"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">protocol</span> ScreenTitle <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">func</span> <span class="fu">requiredTitle</span><span class="op">()</span> -&gt; <span class="fu">String</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">extension</span> ScreenTitle <span class="op">{</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">func</span> <span class="fu">requiredTitle</span><span class="op">()</span> -&gt; <span class="fu">String</span> <span class="op">{</span> <span class="st">&quot;Default requirement&quot;</span> <span class="op">}</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">func</span> <span class="fu">extensionTitle</span><span class="op">()</span> -&gt; <span class="fu">String</span> <span class="op">{</span> <span class="st">&quot;Protocol extension&quot;</span> <span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> SearchTitle<span class="op">:</span> <span class="dt">ScreenTitle</span> <span class="op">{</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">func</span> <span class="fu">requiredTitle</span><span class="op">()</span> -&gt; <span class="fu">String</span> <span class="op">{</span> <span class="st">&quot;Search&quot;</span> <span class="op">}</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">func</span> <span class="fu">extensionTitle</span><span class="op">()</span> -&gt; <span class="fu">String</span> <span class="op">{</span> <span class="st">&quot;Search extension&quot;</span> <span class="op">}</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> <span class="va">title</span><span class="op">:</span> any ScreenTitle <span class="op">=</span> SearchTitle<span class="op">()</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">// requiredTitle() 使用 SearchTitle 的协议实现。</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">// extensionTitle() 在协议类型上匹配 extension 中的成员。</span></span></code></pre></div>
+      </section>
+      <section id="objective-c-消息与观察" class="level3">
+      <h3>Objective-C 消息与观察</h3>
+      <pre class="text"><code>常见实例消息：objc_msgSend(receiver, selector, ...)
+  → 运行时根据接收者的对象信息定位其类
+  → 查实现缓存、类方法记录及父类链
+  → 对找不到的实现，进入动态方法解析与消息转发路径
+  → 仍无法处理时触发 unrecognized selector</code></pre>
+      <p>缓存保存 selector 到方法实现 <code>IMP</code>
+      的映射。消息转发在常见对象路径中可涉及
+      <code>resolveInstanceMethod:</code>、<code>forwardingTargetForSelector:</code>、<code>methodSignatureForSelector:</code>
+      与 <code>forwardInvocation:</code>。向 <code>nil</code>
+      发送消息时，应按返回类型和 ABI 分析；对象返回常为
+      <code>nil</code>。KVC 通过 key
+      访问属性或调用方法，遵循查找规则。传统自动 KVO
+      可由运行时生成子类实现通知，在可观察的 setter
+      路径外修改存储可能绕过通知。用整套观察 API 的
+      token/生命周期义务管理注册、释放与线程。</p>
+      <p>ARC
+      在编译期插入引用所有权相关操作，运行时处理引用计数与销毁。<code>weak</code>
+      在对象释放后自动归零，适用于随时可能结束的对象。安全的
+      <code>unowned</code>
+      用于生命周期确有保证的引用，目标提前释放后访问会触发运行时错误。<code>autoreleasepool</code>
+      缩短大量
+      Objective-C/桥接临时对象延迟释放的窗口，强引用持有的对象仍需由
+      owner 释放。</p>
+      </section>
+      <section id="参考回答与追问-1" class="level3">
+      <h3>参考回答与追问</h3>
+      <blockquote>
+      <p>ARC
+      处理引用所有权，环需要从对象图上找。例如控制器持有回调持有者，回调又捕获控制器，两条强引用就让页面退出后仍然存活。我会先用
+      Memory Graph
+      找引用链，再决定弱捕获、移除观察、取消长任务，或把任务的所有者上移。长寿命对象保留页面对象通常要让回调随页面解绑。</p>
+      </blockquote>
+      <p><strong>Q04｜闭包里加 <code>[weak self]</code>
+      后为什么页面依然无法释放？</strong> 如果在长寿命 Task 开头把
+      <code>self</code> 升成强引用，再跨多个 <code>await</code>
+      或无限序列一直持有，生命周期仍被拖长。应让数据任务有独立
+      owner，或每次实际更新 UI 时再读取弱引用，同时提供真实取消点。</p>
+      <p><strong>Q05｜协议 extension
+      默认实现为何有时走我的函数，有时走默认函数？</strong>
+      看方法是否写在协议要求中，调用点的静态类型是什么。协议要求可经
+      witness 选择具体实现。只声明在 extension
+      的方法，在协议类型调用点按静态可见成员解析。</p>
+      <p><strong>Q06｜Objective-C 方法交换有哪些工程风险？</strong>
+      修改运行时方法表可能影响整个类和继承链。关注多组件重复交换、执行顺序、签名一致性和系统升级。优先利用明确的委托、组合或受控注入，确需使用时限定作用域并验证不同版本。</p>
+      </section>
+      </section>
+      <section id="ios-3" class="level2">
+      <h2>第三章 RunLoop、GCD 与 Swift Concurrency</h2>
+      <section id="runloop-的工作方式" class="level3">
+      <h3>RunLoop 的工作方式</h3>
+      <pre class="text"><code>主线程进入 RunLoop → 选择 mode → 处理可运行的 Source / Timer
+  → 一轮中在相应位置通知 Observer → 等待事件或计时器
+  → 输入、端口消息或显式唤醒 → 继续处理 → 下一轮</code></pre>
+      <p>RunLoop 组织指定线程上的输入源、计时器和观察者。主线程由 UI
+      框架维持事件循环，工作线程需要按实际需求运行自己的
+      loop。Sources、Timers、Observers 注册到特定
+      mode。<code>common</code> modes 是由一组被标记为 common
+      的模式构成的注册机制。滚动跟踪切换模式时，只在默认模式的
+      <code>Timer</code> 可能暂缓。把定时器加入 common modes
+      前，应确认滚动时工作是否仍有必要且足够轻量。</p>
+      <div class="table-scroll" aria-label="表格" role="region" tabindex="0">
+      <table>
+      <thead>
+      <tr>
+      <th>机制</th>
+      <th>责任和常见陷阱</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>GCD Queue</td>
+      <td>串行队列保证其提交工作依次执行，并发队列可重叠执行。队列抽象与物理线程不是一一对应。<code>sync</code>
+      等待完成，当前串行队列同步提交给自己可死锁</td>
+      </tr>
+      <tr>
+      <td>QoS 与背压</td>
+      <td>QoS
+      表达任务服务优先级倾向。高优工作等待低优锁或磁盘，仍可能延迟。并发图片解码、网络请求和数据库操作需要在边界限制并发</td>
+      </tr>
+      <tr>
+      <td>Swift <code>async</code> 与 <code>await</code></td>
+      <td><code>async</code> 允许挂起，<code>await</code>
+      标出潜在挂起点。恢复可能在不同线程，具体由 actor
+      隔离和执行器决定。同步重计算即使包在异步函数里也会占用当前执行器</td>
+      </tr>
+      <tr>
+      <td><code>Task</code> / <code>async let</code> / Task Group</td>
+      <td><code>async let</code>、Task Group
+      有结构化父子关系。<code>Task {}</code>
+      是非结构化任务，可继承调用处适用的 actor 隔离、优先级与 task-local
+      值，但需拥有可取消的任务寿命，<code>Task.detached</code>
+      不自动继承这些上下文</td>
+      </tr>
+      <tr>
+      <td>Actor / <code>@MainActor</code></td>
+      <td>Actor 隔离可变状态，串行执行隔离片段。在 <code>await</code>
+      挂起时，其他任务可能进入同一 actor。<code>@MainActor</code> 定义
+      UI 状态与调用隔离，重活应移到合适服务与执行环境</td>
+      </tr>
+      <tr>
+      <td><code>Sendable</code> 与取消</td>
+      <td><code>Sendable</code>
+      描述值能安全跨并发域传递，<code>@unchecked Sendable</code>
+      将验证责任交给实现者。取消是协作式的，使用检查及可取消 API。在
+      continuation 包装里约束回调和取消只能结算一次</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section id="参考回答与追问-2" class="level3">
+      <h3>参考回答与追问</h3>
+      <blockquote>
+      <p>我会用 <code>@MainActor</code>
+      管页面状态，把网络和存储交给各自有明确定义的服务。搜索项更改时取消上一任务，并记录请求
+      ID。<code>await</code> 回来后重新检查 ID
+      和取消状态，再发布结果。因为挂起期间用户可以继续操作，actor
+      允许其他隔离任务插入，跨挂起点的不变量需要重新验证。</p>
+      </blockquote>
+      <p><strong>Q07｜为什么 <code>Task {}</code> 包起来后 UI
+      还是卡？</strong> 从主 actor
+      上下文创建的任务可以继承隔离，首个挂起前的同步解码、排序或数据库操作仍可能运行在主线程。先定位卡点，再让服务使用合适的执行上下文并设并发限制。Swift
+      语言模式和相关隔离设置也会影响 <code>async</code>
+      函数的执行语义。</p>
+      <p><strong>Q08｜Actor 里面有没有竞态？</strong> Actor
+      提供受隔离状态的互斥访问。业务竞态仍可能发生，例如
+      <code>await fetch()</code> 前的余额、版本或 token
+      在恢复前改变。把检查与更新放在同一段不挂起的隔离代码里，或挂起后验证版本。</p>
+      <p><strong>Q09｜<code>DispatchQueue.main.sync</code>
+      为什么有时没事？</strong>
+      从后台线程提交时，只要主线程能继续处理队列就能返回。若从主队列同步提交给自己，或主线程同时等着调用方，会形成等待环。用异步接口或
+      <code>await MainActor.run</code>，并明确结果的异步交付顺序。</p>
+      </section>
+      </section>
+      <section id="ios-4" class="level2">
+      <h2>第四章 UIKit 事件、布局与屏幕显示</h2>
+      <blockquote>
+      <p>面试官：用户点击单元格，异步请求返回，接着给
+      <code>UILabel</code> 设置
+      <code>text</code>。从输入到像素，哪些地方运行在应用主线程，哪些工作交给系统渲染？</p>
+      </blockquote>
+      <pre class="text"><code>系统输入 → UIApplication / UIWindow 分发 UIEvent
+  → Window 在 View 树中 hit-test，选出触摸目标，手势识别器同步介入
+  → 控件 target-action / 手势回调 / 响应者方法
+  → 更新页面状态 → 主线程修改 UILabel / 约束等 UIKit 状态
+  → 按需更新约束、布局、内容与图层属性
+  → Core Animation 事务提交图层和内容变化给系统渲染服务
+  → 渲染服务组织合成，GPU 等图形环节参与输出 → 屏幕显示</code></pre>
+      <section id="hit-testing手势与响应者链" class="level3">
+      <h3>Hit-testing、手势与响应者链</h3>
+      <ul>
+      <li><code>hitTest(_:with:)</code>
+      按层级判断可命中对象，<code>point(inside:with:)</code>
+      处理局部坐标判定。典型 UIKit
+      实现从前面的子视图向后尝试，隐藏、禁用交互或透明度过低的视图会被过滤。子视图即使可见地画到父
+      View 外，父 View 默认命中范围也可能挡住触摸。</li>
+      <li>UIKit
+      通常把同一触摸序列交给初次命中的视图。手势识别器有独立状态机，依附视图及其后代的触摸可参与手势识别。识别器可延迟或取消视图触摸，<code>require(toFail:)</code>
+      和 delegate 可控制先后与同时识别。</li>
+      <li>Hit-test 决定触摸目标，responder chain
+      解决逐级交付或动作路由，可经过 View、控制器、Window、Application
+      等。控件的 target-action 可以直接指定对象，目标为 <code>nil</code>
+      时可走响应者查找逻辑。</li>
+      </ul>
+      </section>
+      <section id="layoutdisplay-和-commit" class="level3">
+      <h3>Layout、Display 和 Commit</h3>
+      <div class="table-scroll" aria-label="表格" role="region" tabindex="0">
+      <table>
+      <thead>
+      <tr>
+      <th>阶段</th>
+      <th>常见 API</th>
+      <th>面试需要区分</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>约束更新</td>
+      <td><code>setNeedsUpdateConstraints()</code>、<code>updateConstraints()</code></td>
+      <td>约束表达关系，优先级解决可选条件。Intrinsic size、content
+      hugging 与 compression resistance 影响内容保留尺寸</td>
+      </tr>
+      <tr>
+      <td>布局</td>
+      <td><code>setNeedsLayout()</code>、<code>layoutIfNeeded()</code>、<code>layoutSubviews()</code></td>
+      <td>前者标记延迟布局，<code>layoutIfNeeded()</code>
+      使对应子树在有待处理布局时立即布局。反复同步布局会阻塞关键帧</td>
+      </tr>
+      <tr>
+      <td>重绘</td>
+      <td><code>setNeedsDisplay()</code>、<code>draw(_:)</code></td>
+      <td>标记自绘内容失效。改变已有图层的某些属性时可以复用内容，由后续合成呈现</td>
+      </tr>
+      <tr>
+      <td>事务与呈现</td>
+      <td><code>CALayer</code>、<code>CATransaction</code></td>
+      <td>model layer 记录目标属性，presentation layer
+      反映动画中的在途显示状态。隐式事务通常随主线程运行循环提交，具体调度时序以
+      trace 为准</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <p>动画中读 <code>frame</code> 通常读的是 model 状态，可用
+      presentation layer 读取当前近似呈现属性。基于 Auto Layout
+      的动画通常先把当前布局落实，再改变约束常量，在动画代码中安排共同父
+      View 进行布局。60 Hz 给出约 16.7 ms 的刷新间隔，120 Hz 约为 8.3
+      ms。应用提交和渲染服务各有时序，刷新率可能动态切换。</p>
+      </section>
+      <section id="列表复用与身份" class="level3">
+      <h3>列表复用与身份</h3>
+      <p><code>UITableView</code> / <code>UICollectionView</code> 复用
+      cell，要在配置时完整处理占位、错误、选中态和异步请求。<code>prepareForReuse</code>
+      适合取消单元格工作和清理瞬时状态，但重配也可能不经历复用，需要配置阶段自行维护幂等。Diffable
+      Data Source 用稳定的 section/item identifier
+      表达身份，显示变化可按 API 选择
+      reload/reconfigure。<code>IndexPath</code>
+      只描述当前列表位置，异步回写以业务 ID 校验。抱怨滚动卡顿时拆分
+      cell prepare、图片下采样/解码、约束计算与合成开销。</p>
+      </section>
+      <section id="参考回答与追问-3" class="level3">
+      <h3>参考回答与追问</h3>
+      <blockquote>
+      <p>Window 在 View 树上做
+      hit-test，手势识别器和控件把触摸转成动作。数据回来后，我在
+      MainActor 更新页面，UIKit 按需重新布局或绘制，再由 Core Animation
+      提交图层事务。应用可能延迟提交，系统渲染侧也可能漏掉显示截止时间。用
+      Animation Hitches 先分是 commit hitch 还是 render
+      hitch，再看主线程、图层数量或 GPU 相关轨迹。</p>
+      </blockquote>
+      <p><strong>Q10｜悬浮按钮看得见却点不到，先查什么？</strong>
+      检查窗口层级、父视图命中范围、透明度、<code>isUserInteractionEnabled</code>
+      和覆盖视图，再看手势是否取消了控件触摸。若按钮画到父 View
+      外，调整布局或明确扩展受控的命中边界。</p>
+      <p><strong>Q11｜动画每帧修改约束和改 <code>transform</code>
+      有什么区别？</strong>
+      约束更新可能触发每帧求解与重摆子树。变换已有图层在不少场景可复用已有内容，仍需根据遮罩、阴影和合成成本验证，并检查视觉区域与交互区域是否一致。</p>
+      <p><strong>Q12｜列表异步图片什么时候校验 ID？</strong> 在主 actor
+      实际设置图片前，用当前配置的 item ID
+      或配置代次校验。重配时设置占位并取消上一个订阅，同时明确共享请求的引用计数，避免取消一个
+      cell 时连带取消其他使用者。</p>
+      </section>
+      </section>
+      <section id="ios-5" class="level2">
+      <h2>第五章 SwiftUI 身份、依赖与状态</h2>
+      <blockquote>
+      <p>面试官：<code>@State</code> 更新时哪些 <code>body</code>
+      会被重新计算？列表重排为什么会导致一行的输入状态跑到另一行？</p>
+      </blockquote>
+      <pre class="text"><code>用户事件 → 修改状态或可观察属性
+  → 对应依赖失效 → 框架按依赖重新评估相关 body
+  → 按 View 身份延续状态并更新界面表示
+  → 布局、绘制与呈现按变更发生</code></pre>
+      <p>SwiftUI 的 <code>View</code> 值是界面描述。<code>body</code>
+      可反复求值，状态存储的存续取决于框架所识别的身份。由类型和分支结构形成结构身份，也可用
+      <code>ForEach</code> 的 ID 或 <code>.id(...)</code>
+      提供显式身份。改变身份通常结束旧状态寿命，会影响焦点、动画和相关任务。Apple
+      公开说明了身份、生命周期、依赖与布局协议，内部图结构和调度细节应视作实现细节。</p>
+      <section id="状态所有权与-observation" class="level3">
+      <h3>状态所有权与 Observation</h3>
+      <div class="table-scroll" aria-label="表格" role="region" tabindex="0">
+      <table>
+      <thead>
+      <tr>
+      <th>API</th>
+      <th>用法与生命周期</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td><code>@State</code> / <code>@Binding</code></td>
+      <td><code>@State</code> 适合当前 View
+      身份拥有的本地状态，也常用于持有 Observation
+      模型。<code>@Binding</code> 提供读写另一处状态的入口，存储由其原
+      owner 持有</td>
+      </tr>
+      <tr>
+      <td><code>@Observable</code> / <code>@Bindable</code></td>
+      <td>iOS 17 起可使用 Observation。SwiftUI 可跟踪 <code>body</code>
+      执行时访问的可观察属性。需要可写 Binding 时可通过
+      <code>@Bindable</code> 生成。观察机制与并发隔离是两件事</td>
+      </tr>
+      <tr>
+      <td><code>@StateObject</code> / <code>@ObservedObject</code></td>
+      <td><code>ObservableObject</code>
+      路线中，<code>@StateObject</code> 按 View
+      身份管理创建并持有对象。<code>@ObservedObject</code>
+      常用于观察传入对象，创建与持有由外部 owner 管理</td>
+      </tr>
+      <tr>
+      <td><code>@Environment</code> /
+      <code>@EnvironmentObject</code></td>
+      <td>父层注入跨层使用的值或模型。区分账号级、Scene
+      级与子树级生命周期，关闭窗口时只释放属于该窗口的工作</td>
+      </tr>
+      <tr>
+      <td><code>.task(id:)</code></td>
+      <td>SwiftUI 管理与视图相关的异步任务。ID
+      变化会重启，视图离开后框架可取消。任务仍需协作取消，并防止过期结果覆盖新状态</td>
+      </tr>
+      <tr>
+      <td><code>@SceneStorage</code> / <code>@AppStorage</code></td>
+      <td><code>@SceneStorage</code> 适合每个 Scene 的轻量可恢复 UI
+      值，<code>@AppStorage</code> 适合可由 UserDefaults
+      承载的偏好设置。业务草稿、大数据和凭据用各自的持久层</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <div class="sourceCode" id="cb7"><pre class="sourceCode swift"><code class="sourceCode swift"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> SearchScreen<span class="op">:</span> <span class="dt">View</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">@State</span> <span class="kw">private</span> <span class="kw">var</span> <span class="va">query</span> <span class="op">=</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@State</span> <span class="kw">private</span> <span class="kw">var</span> <span class="va">model</span> <span class="op">=</span> SearchModel<span class="op">()</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">var</span> <span class="va">body</span><span class="op">:</span> some View <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        TextField<span class="op">(</span><span class="st">&quot;Search&quot;</span><span class="op">,</span> text<span class="op">:</span> $query<span class="op">)</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        List<span class="op">(</span>model<span class="op">.</span>items<span class="op">)</span> <span class="op">{</span> item <span class="cf">in</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>            Text<span class="op">(</span>item<span class="op">.</span>title<span class="op">)</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span>task<span class="op">(</span>id<span class="op">:</span> query<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">await</span> model<span class="op">.</span>load<span class="op">(</span>query<span class="op">:</span> query<span class="op">)</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+      <p>此示例假设 <code>SearchModel</code> 是页面拥有的
+      <code>@Observable</code> 模型，<code>load</code>
+      已处理取消和请求身份，条目实现 <code>Identifiable</code> 且 ID
+      来自业务。项目最低支持 iOS 16 等版本时，可用
+      <code>ObservableObject</code> 与 <code>@StateObject</code>
+      实现同一责任分配。</p>
+      <p>SwiftUI
+      布局可从父提议尺寸、子返回尺寸、父选择摆放位置来解释。Modifier
+      顺序改变嵌套关系，<code>padding().background()</code> 与
+      <code>background().padding()</code> 覆盖区域不同。跨 UIKit 可用
+      <code>UIHostingController</code> 或
+      <code>UIViewRepresentable</code>。<code>makeUIView</code>
+      创建宿主视图，<code>updateUIView</code>
+      按当前状态同步，Coordinator 处理 delegate
+      回传时要避免同一状态反复回写。</p>
+      </section>
+      <section id="参考回答与追问-4" class="level3">
+      <h3>参考回答与追问</h3>
+      <blockquote>
+      <p>SwiftUI
+      用身份维持状态，用依赖决定哪些界面描述需要重新评估。<code>body</code>
+      重新计算后，框架再根据变化更新相关布局与呈现。列表用稳定业务 ID
+      表示条目身份，搜索任务用查询词作为 <code>.task(id:)</code>
+      的一部分，模型再校验旧请求结果。调优要结合依赖范围、<code>body</code>
+      成本、布局和实际掉帧。</p>
+      </blockquote>
+      <p><strong>Q13｜为什么在 <code>body</code>
+      里创建对象或发请求容易出问题？</strong> <code>body</code>
+      可能反复求值。创建成本高或依赖身份的对象放到明确的
+      owner，界面相关异步工作放任务修饰符，持久业务操作由模型或仓库启动。</p>
+      <p><strong>Q14｜列表用 <code>UUID()</code> 当 ID
+      后为什么动画和状态异常？</strong> 每次生成新 ID
+      相当于为框架定义新条目。框架结束旧状态寿命，并可能将更新呈现为删除和插入。ID
+      由稳定业务字段或模型创建时的一次生成值提供。</p>
+      <p><strong>Q15｜SwiftUI 更新多时怎样缩小范围？</strong> 先用
+      Instruments 找频繁或昂贵的更新，定位宽范围观察、无效触发和
+      <code>body</code> 中重计算。将读取移动到真正依赖它的子
+      View，减少大状态扇出，再看列表身份或布局是否仍是主要成本。</p>
+      </section>
+      </section>
+      <section id="ios-6" class="level2">
+      <h2>第六章 业务架构、网络与持久化</h2>
+      <section id="用详情页串起依赖方向" class="level3">
+      <h3>用详情页串起依赖方向</h3>
+      <pre class="text"><code>UIKit / SwiftUI ── 用户动作 ──→ MainActor 状态模型
+       ↑                           │
+       └──────── 页面 State ──────┘
+                                   ↓
+                          Repository / 业务用例
+                              ↙             ↘
+                        本地读写层          URLSession / API
+
+URL / 用户导航 → Router 或 Coordinator → 对应 Scene 的导航状态</code></pre>
+      <p>MVC 可用于轻量 UIKit
+      页面，由控制器管理视图和交互。状态、错误、并行任务变复杂时，可用
+      MVVM 或单向状态模型集中描述页面状态。Router/Coordinator
+      管深链、转场和返回路径，业务模型负责数据与规则。Use Case
+      适合跨页面复用或复杂的业务规则，网络和数据库由 Repository
+      承担缓存与一致性。UIKit 和 SwiftUI
+      可以共享业务模型，适配各自的生命周期和导航。</p>
+      <p>从业务域切 SPM targets
+      时，接口沿依赖方向放在使用者或共享边界，具体实现由应用入口装配。把
+      HTTP
+      payload、数据库模型和领域语义分开，可独立处理接口升级与本地迁移。依赖反转用于实际可变的边界，例如
+      API、数据库、时间和 scheduler，便于测试取消、超时与重试。</p>
+      <div class="table-scroll" aria-label="表格" role="region" tabindex="0">
+      <table>
+      <thead>
+      <tr>
+      <th>能力</th>
+      <th>高频考点</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td><code>URLSession</code></td>
+      <td>处理连接与 HTTP 请求，使用 <code>URLRequest</code> 控制
+      method、缓存和超时。网络错误、HTTP 4xx/5xx
+      与业务错误分别建模，收到响应后显式校验状态码</td>
+      </tr>
+      <tr>
+      <td>缓存与重试</td>
+      <td><code>URLCache</code> 依 HTTP
+      语义与策略工作。业务缓存另管理账号、查询、新鲜度和合并规则。根据幂等性、状态码、服务端提示与退避策略重试</td>
+      </tr>
+      <tr>
+      <td>UserDefaults / Keychain</td>
+      <td>UserDefaults 适合少量偏好。凭据使用 Keychain，并确认
+      accessibility、访问组以及登出或换账号时的生命周期</td>
+      </tr>
+      <tr>
+      <td>SQLite / Core Data / SwiftData</td>
+      <td>SQLite 控制 SQL、索引和事务。Core Data
+      是对象图与持久化框架，常可使用 SQLite store，context
+      有队列约束；跨 context 使用合适的对象 ID 或值快照。SwiftData 从
+      iOS 17 起可用，遵守
+      <code>ModelContext</code>/<code>ModelActor</code>
+      隔离与模型迁移规则</td>
+      </tr>
+      <tr>
+      <td>文件、媒体与图片</td>
+      <td>cache
+      目录内容可由系统清理，用户文档按相应位置和保护等级管理。图片管线分下载、内存/磁盘缓存、按尺寸下采样、解码和主线程呈现</td>
+      </tr>
+      <tr>
+      <td>后台任务</td>
+      <td><code>BGAppRefreshTask</code>、<code>BGProcessingTask</code>
+      由系统决定调度时机。较大文件上传下载适用 background
+      <code>URLSession</code>，用稳定标识重连会话与恢复状态。用户强制退出等情形需要按系统行为处理</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section id="参考回答与追问-5" class="level3">
+      <h3>参考回答与追问</h3>
+      <blockquote>
+      <p>离线详情以本地数据为读路径，进入时先展示缓存并标记新鲜度，网络返回后写入持久层，再更新页面状态。建模时把无数据、旧内容刷新中、已保存和待同步拆清。数据按账号与资源
+      ID 隔离，重试依赖服务端认可的幂等键，退出登录时让旧 token
+      和旧结果一并失效。</p>
+      </blockquote>
+      <p><strong>Q16｜<code>URLSession</code> 没有抛错就意味着 HTTP
+      成功吗？</strong> 传输成功也可能得到 HTTP 401 或 500。将
+      <code>URLResponse</code> 验证为 HTTP
+      响应，并根据状态码、载荷和请求语义决定解析、刷新认证、重试或提示。</p>
+      <p><strong>Q17｜解决 Core Data
+      在后台导入时的并发崩溃，要改什么？</strong> 在正确的 context
+      队列内通过 <code>perform</code> 执行，跨 context
+      使用已可解析的持久对象 ID
+      或值快照。明确后台保存后的合并方向，测试冲突策略和主 context
+      的更新成本。</p>
+      <p><strong>Q18｜何时用 <code>BGTaskScheduler</code>，何时用
+      background <code>URLSession</code>？</strong>
+      定期刷新与整理可由系统调度的任务走
+      <code>BGTaskScheduler</code>，上传下载的大文件可交给系统后台传输。前者无法承诺精确时刻，后者还需管理进程重建后的事件交付、进度与幂等。</p>
+      </section>
+      </section>
+      <section id="ios-7" class="level2">
+      <h2>第七章 性能、稳定性与工程化</h2>
+      <section id="从用户现象回到证据" class="level3">
+      <h3>从用户现象回到证据</h3>
+      <div class="table-scroll" aria-label="表格" role="region" tabindex="0">
+      <table>
+      <thead>
+      <tr>
+      <th>现象</th>
+      <th>工具和证据</th>
+      <th>落地动作</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>启动慢</td>
+      <td>Instruments App Launch、<code>os_signpost</code>、MetricKit
+      启动数据</td>
+      <td>按
+      <code>pre-main</code>、首帧、首屏可用拆分。检查动态库、同步磁盘、主线程初始化和首屏依赖</td>
+      </tr>
+      <tr>
+      <td>卡顿与掉帧</td>
+      <td>Hangs / Time Profiler / Animation Hitches，区分应用 commit 与
+      render 阶段</td>
+      <td>主线程侧优化计算、Auto Layout
+      与图片解码，渲染侧查看图层组合、离屏成本、素材大小和 GPU 压力</td>
+      </tr>
+      <tr>
+      <td>内存增长</td>
+      <td>Memory Graph 查持有链，Allocations 确认对象分布和回收，VM
+      Tracker/Xcode 真机数据区分占用类型</td>
+      <td>分泄漏、缓存、解码峰值和系统内存压力，核对页面反复进出和并发图片数量</td>
+      </tr>
+      <tr>
+      <td>崩溃或系统终止</td>
+      <td>Xcode Organizer、崩溃报告、MetricKit 诊断、系统退出原因</td>
+      <td>保留与构建 UUID 匹配的
+      dSYM。区分业务异常、线程访问错误、watchdog 与高内存导致的
+      jetsam，再按版本与设备聚类</td>
+      </tr>
+      <tr>
+      <td>触摸延迟或高耗电</td>
+      <td>Time Profiler、能耗与网络轨迹，结合真机温度和网络</td>
+      <td>查高频轮询、频繁唤醒、下载与解码并发，设置缓存、批处理和背压</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <p><code>EXC_BAD_ACCESS</code>
+      可由野指针、错误跨线程访问等造成，先看符号化栈与寄存器上下文，复现后按类型用
+      Address Sanitizer、Thread Sanitizer 或 Zombies。ARC 页面泄漏和
+      jetsam
+      需要不同证据，系统回收进程也可能没有普通异常栈。优化比较使用接近生产的真机构建，固定机型、数据、操作与缓存状态，检查
+      P50/P95、触发覆盖与采样口径。订阅 MetricKit
+      指标时按系统实际交付机制解读。</p>
+      </section>
+      <section id="构建签名和验证" class="level3">
+      <h3>构建、签名和验证</h3>
+      <ul>
+      <li>工程里的 target 定义产物与依赖，scheme
+      决定运行、测试、分析和归档方式，configuration
+      控制编译链接选项。Swift Package 用于能力拆分。归档后保留对应
+      dSYM，符号化前核对 UUID 和实际架构。</li>
+      <li>Code Signing 用于应用身份和完整性，provisioning profile 约束
+      App ID、授权能力和签名资格，适用时还含设备规则。Push、Associated
+      Domains、App Groups 等要检查应用签名后的 entitlements
+      与服务端配置。</li>
+      <li>用 Swift Testing 或 XCTest
+      覆盖状态转移、重试、取消和模型转换。Repository
+      集成测试覆盖数据库迁移与并行写。用 XCUITest
+      在设备验证深链、权限、后台恢复和交互转场。发布时检查灰度版本、会话分母与可回滚的数据迁移。</li>
+      </ul>
+      </section>
+      <section id="参考回答与追问-6" class="level3">
+      <h3>参考回答与追问</h3>
+      <blockquote>
+      <p>我先把线上问题按系统、应用版本和机型分桶，用固定操作让真机重现。对卡顿先区分主线程
+      hang、应用提交延迟和渲染延迟。找到该次用户动作对应的
+      trace，再定位布局、解码、锁或 GPU
+      的时间。优化后用同构建与数据复测，再看灰度中的真实用户指标。</p>
+      </blockquote>
+      <p><strong>Q19｜主线程采样栈看起来很空，为什么还有掉帧？</strong>
+      样本可能错过短高峰，应用也可能等待资源或被调度延迟。屏幕延迟还可能发生在渲染服务或
+      GPU。结合 signpost、Animation Hitches
+      与系统线程调度检查对应帧。</p>
+      <p><strong>Q20｜怎么减少超大图片带来的内存峰值？</strong>
+      在解码前根据目标点数与屏幕 scale 算像素并用 Image I/O
+      下采样。限制同时解码的数量，统一 bitmap
+      缓存成本，再用固定列表数据记录峰值与滚动帧表现。</p>
+      <p><strong>Q21｜线上只有地址，没有方法名，先做什么？</strong>
+      拿实际发布构建的 dSYM 和崩溃报告，核对
+      UUID、架构与二进制映像。完成符号化再判断栈顶与调用线程，根据退出原因区分普通崩溃、watchdog
+      和内存终止。</p>
+      </section>
+      </section>
+      <section id="ios-8" class="level2">
+      <h2>第八章 综合设计与面试题库</h2>
+      <section id="现场题设计一个多窗口可恢复支持离线草稿和后台附件上传的详情页" class="level3">
+      <h3>现场题：设计一个多窗口可恢复、支持离线草稿和后台附件上传的详情页</h3>
+      <ol type="1">
+      <li>划分状态。账号会话由应用级 owner 持有，详情
+      ID、导航与滚动锚点由 Scene 持有，页面展示状态由 MainActor
+      模型持有，草稿和文件传输进度持久化。</li>
+      <li>定义数据一致性。Repository 按账号和详情 ID
+      提供本地快照，刷新与提交携带资源版本。两个窗口编辑同一内容时明确覆盖、冲突检测或合并规则。页面根据当前代次接受请求结果。</li>
+      <li>定义后台和进程恢复。用 background <code>URLSession</code>
+      承载符合条件的附件传输，上传任务与已持久化 ID
+      关联，重建时重新连接会话。服务器处理幂等键并返回可查询状态。</li>
+      <li>验证失败路径。覆盖两个窗口交替修改、快速离开详情、断网重试、回前台、任务完成后重建与退出登录。采集详情可用时间、上传成功率、恢复失败率和滚动
+      hitch。</li>
+      </ol>
+      <blockquote>
+      <p>90 秒回答：我把状态按账号、Scene、页面和持久化分层。Scene
+      只保存导航和详情 ID，MainActor
+      模型从仓库提供的本地快照渲染，联网刷新完成后原子更新本地。草稿和上传
+      ID 独立存储，传输通过系统会话恢复。每次 UI 回写校验详情 ID
+      与请求版本，服务端提交同时处理冲突与幂等。上线前用两窗口编辑和进程恢复做端到端验证。</p>
+      </blockquote>
+      </section>
+      <section id="快问快答" class="level3">
+      <h3>快问快答</h3>
+      <div class="table-scroll" aria-label="表格" role="region" tabindex="0">
+      <table>
+      <thead>
+      <tr>
+      <th>题目</th>
+      <th>回答要点</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Q22｜RunLoop 与 DispatchQueue 的关系？</td>
+      <td>前者驱动指定线程的事件源和模式，后者用于调度工作。主队列与主线程事件处理协作，一般队列不能等同于某个线程或某个
+      RunLoop</td>
+      </tr>
+      <tr>
+      <td>Q23｜<code>weak</code> 和 <code>unowned</code> 怎么选？</td>
+      <td>目标可能先消失就用 <code>weak</code>。使用
+      <code>unowned</code> 需要明确并能验证生命周期不变量</td>
+      </tr>
+      <tr>
+      <td>Q24｜为什么 Swift 的数组赋值可能在修改时突然变慢？</td>
+      <td>两份值共享存储时，修改可能触发
+      copy-on-write。检查持有者、元素数量和分配轨迹</td>
+      </tr>
+      <tr>
+      <td>Q25｜<code>@MainActor</code> 能防止旧请求覆盖新结果吗？</td>
+      <td>它解决隔离访问。任务可能在 <code>await</code>
+      后以不同顺序恢复，需要取消、请求身份和明确的提交条件</td>
+      </tr>
+      <tr>
+      <td>Q26｜怎样避免 UIKit 和 SwiftUI 双向绑定循环？</td>
+      <td>定一个状态 owner，<code>updateUIView</code>
+      幂等应用值，delegate
+      只上报实际用户变化。用等值检查或更新来源抑制反馈</td>
+      </tr>
+      <tr>
+      <td>Q27｜<code>layoutIfNeeded()</code> 为什么在动画中有用？</td>
+      <td>隔离当前和目标布局，并让目标 frame
+      在动画事务中生效。调用在能覆盖受影响约束的共同祖先上</td>
+      </tr>
+      <tr>
+      <td>Q28｜Universal Link 从冷启动和热启动怎么统一？</td>
+      <td>分别在系统提供的初始连接选项和运行中回调捕获，转成同一类型的路由动作。解析目标
+      Scene、参数与登录恢复，并去重</td>
+      </tr>
+      <tr>
+      <td>Q29｜AsyncSequence、Combine 和通知怎么选？</td>
+      <td>以消费模型、背压、错误和生命周期为准。AsyncSequence
+      适合结构化异步迭代，Combine
+      适合已有发布与组合链，通知适合低耦合广播。需要状态恢复时使用可读取的状态源</td>
+      </tr>
+      <tr>
+      <td>Q30｜iOS 安全存储与 HTTPS 怎么答？</td>
+      <td>使用 Keychain
+      保存凭据并定义设备锁定时的可用性，网络使用受平台支持的 TLS
+      与信任校验，生产日志去除敏感参数</td>
+      </tr>
+      <tr>
+      <td>Q31｜什么时候把模块拆成 Swift Package？</td>
+      <td>功能有明确所有权、依赖和测试边界时再拆。关注公共
+      API、资源、依赖图和构建实测开销</td>
+      </tr>
+      <tr>
+      <td>Q32｜原生应用怎样接入 RN 界面？</td>
+      <td>UIKit/SwiftUI 宿主管 Scene、导航与视图挂载，RN 侧管理 Runtime
+      和 Surface。定义异步调用、UI
+      更新的主线程边界、权限、取消与窗口销毁后的回调行为</td>
+      </tr>
+      <tr>
+      <td>Q33｜如何验证过快连点和交互式返回？</td>
+      <td>导航动作使用页面身份或转场状态去重，检查完成或取消后的最终栈。连续点击、在详情加载期间退出、取消返回手势都应覆盖</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      </section>
+      <section id="官方材料与源码入口" class="level3">
+      <h3>官方材料与源码入口</h3>
+      <ul>
+      <li>应用与 Scene 的生命周期及启动测量。 <a href="https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle">Managing
+      your app’s life cycle</a> · <a href="https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time">Reducing
+      your app’s launch time</a></li>
+      <li>Swift 的所有权、并发和 API 隔离。 <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/">Automatic
+      Reference Counting</a> · <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/">Concurrency</a></li>
+      <li>ObjC 运行时开源实现与事件循环。 <a href="https://github.com/apple-oss-distributions/objc4">Apple
+      objc4</a> · <a href="https://developer.apple.com/documentation/corefoundation/cfrunloop">CFRunLoop</a></li>
+      <li>SwiftUI 身份和依赖，以及渲染性能诊断。 <a href="https://developer.apple.com/videos/play/wwdc2021/10022/">Demystify
+      SwiftUI</a> · <a href="https://developer.apple.com/videos/play/tech-talks/10855/">Explore
+      UI animation hitches and the render loop</a></li>
+      <li>数据传输与监控。 <a href="https://developer.apple.com/documentation/foundation/urlsession">URLSession</a>
+      · <a href="https://developer.apple.com/documentation/backgroundtasks">Background
+      Tasks</a> · <a href="https://developer.apple.com/documentation/metrickit">MetricKit</a></li>
+      <li>对照 Android View、Compose、Looper 与 Kotlin 协程的执行链路。
+      <a href="Android.html">Android Native</a></li>
+      </ul>
+      </section>
+      </section>
+      <footer class="page-end"><a href="#reader-top">返回顶部</a></footer>
+    </main>
+  </div>
+</body>
+</html>
